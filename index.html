@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Konfigurator podłogi · Auto-Gamma</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script type="module" src="assets/app.js?v=3"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/></symbol>
+  <symbol id="i-fill" viewBox="0 0 24 24"><path d="M12 3l8 8-7 7-8-8z"/><path d="M5 10h15"/><path d="M20 15s2 2.4 2 3.6a2 2 0 0 1-4 0c0-1.2 2-3.6 2-3.6z"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M6 18L18 6"/><circle cx="5" cy="19" r="1.6"/><circle cx="19" cy="5" r="1.6"/></symbol>
+  <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="12" rx="1.5"/></symbol>
+  <symbol id="i-pick" viewBox="0 0 24 24"><path d="M14.5 4.5l5 5-2 2-5-5z"/><path d="M13.5 8.5L5 17v2h2l8.5-8.5"/></symbol>
+  <symbol id="i-erase" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8.5 8.5l7 7M15.5 8.5l-7 7"/></symbol>
+  <symbol id="i-pan" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></symbol>
+  <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+  <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></symbol>
+  <symbol id="i-mirror-x" viewBox="0 0 24 24"><path d="M12 3v18" stroke-dasharray="2 2.5"/><path d="M9 7l-5 5 5 5z"/><path d="M15 7l5 5-5 5z"/></symbol>
+  <symbol id="i-mirror-y" viewBox="0 0 24 24"><path d="M3 12h18" stroke-dasharray="2 2.5"/><path d="M7 9l5-5 5 5z"/><path d="M7 15l5 5 5-5z"/></symbol>
+  <symbol id="i-paint" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-fit" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Auto-Gamma"><img id="header-logo" src="assets/auto-gamma-logo.png" alt="Auto-Gamma" width="2048" height="766"></a>
+    <span class="divider"></span>
+    <input class="project-name" id="project-name" value="Mój projekt podłogi" maxlength="80" aria-label="Nazwa projektu">
+    <span class="saved-state" id="saved-state">Zapisano</span>
+    <div class="topbar-actions">
+      <button class="icon-btn" id="undo" title="Cofnij (Ctrl+Z)" aria-label="Cofnij"><svg class="i"><use href="#i-undo"/></svg></button>
+      <button class="icon-btn" id="redo" title="Ponów (Ctrl+Y)" aria-label="Ponów"><svg class="i"><use href="#i-redo"/></svg></button>
+      <span class="divider"></span>
+      <button class="btn ghost" id="import-button" title="Otwórz projekt (JSON)"><svg class="i"><use href="#i-open"/></svg><span class="label">Otwórz</span></button>
+      <button class="btn" id="save-button" title="Zapisz projekt do pliku JSON"><svg class="i"><use href="#i-save"/></svg><span class="label">Zapisz</span></button>
+      <input id="import-file" type="file" accept=".json,application/json" hidden>
+    </div>
+  </header>
+
+  <aside class="panel panel-left" aria-label="Ustawienia">
+    <section class="section">
+      <h2 class="section-title">Wymiary</h2>
+      <form id="size-form" class="stack">
+        <div class="field-row">
+          <label class="field">Szerokość<span class="input-unit"><input id="room-width" type="text" inputmode="decimal" value="6,00" required><span>m</span></span></label>
+          <label class="field">Długość<span class="input-unit"><input id="room-length" type="text" inputmode="decimal" value="4,00" required><span>m</span></span></label>
+        </div>
+        <select id="tile-fit" aria-label="Dopasowanie płytek">
+          <option value="full">Pełne płytki</option>
+          <option value="cut">Dokładny wymiar (docinki)</option>
+        </select>
+        <label class="check"><input id="preserve" type="checkbox" checked>Zachowaj układ</label>
+        <button class="btn block" type="submit">Zastosuj</button>
+        <p class="hint" id="grid-description"></p>
+      </form>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Kolor</h2>
+      <div class="palette" id="palette"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">Wzory</h2>
+      <div class="field-row pattern-colors">
+        <label class="field">Baza<select id="base-color"></select></label>
+        <label class="field">Akcent<select id="accent-color"></select></label>
+      </div>
+      <div id="patterns" class="patterns"></div>
+    </section>
+  </aside>
+
+  <section class="workspace" aria-label="Projekt">
+    <div class="toolbar">
+      <div id="tools" class="tools" role="group" aria-label="Narzędzia">
+        <button class="tool active" data-tool="brush" title="Pędzel (B)" aria-pressed="true"><svg class="i"><use href="#i-brush"/></svg><span class="label">Pędzel</span></button>
+        <button class="tool" data-tool="fill" title="Wypełnij (F)" aria-pressed="false"><svg class="i"><use href="#i-fill"/></svg><span class="label">Wypełnij</span></button>
+        <button class="tool" data-tool="line" title="Linia (L)" aria-pressed="false"><svg class="i"><use href="#i-line"/></svg><span class="label">Linia</span></button>
+        <button class="tool" data-tool="rect" title="Prostokąt (R)" aria-pressed="false"><svg class="i"><use href="#i-rect"/></svg><span class="label">Prostokąt</span></button>
+        <button class="tool" data-tool="pick" title="Pipeta (I)" aria-pressed="false"><svg class="i"><use href="#i-pick"/></svg><span class="label">Pipeta</span></button>
+        <button class="tool" data-tool="erase" title="Wyłącz płytkę (E)" aria-pressed="false"><svg class="i"><use href="#i-erase"/></svg><span class="label">Wyłącz</span></button>
+        <button class="tool" data-tool="pan" title="Przesuń widok (P)" aria-pressed="false"><svg class="i"><use href="#i-pan"/></svg><span class="label">Przesuń</span></button>
+      </div>
+      <span class="spacer"></span>
+      <div class="toolbar-group">
+        <button class="icon-btn" id="mirror-x" title="Odbij w poziomie" aria-label="Odbij w poziomie"><svg class="i"><use href="#i-mirror-x"/></svg></button>
+        <button class="icon-btn" id="mirror-y" title="Odbij w pionie" aria-label="Odbij w pionie"><svg class="i"><use href="#i-mirror-y"/></svg></button>
+        <button class="icon-btn" id="fill-all" title="Zamaluj całość wybranym kolorem" aria-label="Zamaluj całość"><svg class="i"><use href="#i-paint"/></svg></button>
+        <span class="divider"></span>
+        <button class="icon-btn" id="reset" title="Nowy projekt" aria-label="Nowy projekt"><svg class="i"><use href="#i-trash"/></svg></button>
+      </div>
+    </div>
+
+    <div class="canvas-shell" id="canvas-shell">
+      <canvas id="floor-canvas" tabindex="0" aria-label="Projekt podłogi. Maluj myszą lub dotykiem; strzałki wybierają płytkę, spacja używa narzędzia."></canvas>
+    </div>
+
+    <div class="statusbar">
+      <span class="current-color"><span id="selected-dot" class="color-dot"></span><span id="selected-name">Żółty</span></span>
+      <span class="tool-hint" id="tool-hint"></span>
+      <span class="hover-info" id="hover-info"></span>
+      <label class="check"><input type="checkbox" id="show-grid" checked>Siatka</label>
+      <div class="zoom">
+        <button class="icon-btn" id="zoom-out" aria-label="Pomniejsz">−</button>
+        <span id="zoom-label">100%</span>
+        <button class="icon-btn" id="zoom-in" aria-label="Powiększ">+</button>
+        <button class="icon-btn" id="fit" title="Dopasuj do widoku" aria-label="Dopasuj do widoku"><svg class="i"><use href="#i-fit"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <aside class="panel panel-right" aria-label="Kosztorys">
+    <section class="section">
+      <h2 class="section-title">Kosztorys</h2>
+      <div class="stats">
+        <div class="stat"><strong id="tile-count">0</strong><span>płytek</span></div>
+        <div class="stat"><strong id="area">0</strong><span>m²</span></div>
+      </div>
+      <label class="field inline">Zapas
+        <select id="reserve"><option value="0">Brak</option><option value="5">+5%</option><option value="10">+10%</option><option value="15">+15%</option></select>
+      </label>
+    </section>
+
+    <section class="section">
+      <div class="bill-colors" id="bill-colors"></div>
+    </section>
+
+    <section class="section">
+      <div class="bill-lines">
+        <div class="bill-line"><span>Płytki<small id="purchase-count"></small></span><strong id="tiles-cost"></strong></div>
+        <div class="bill-line"><span>Wysyłka<small id="parcel-count"></small></span><strong id="shipping-cost"></strong></div>
+        <div class="total"><span>Razem</span><strong id="total-cost"></strong></div>
+      </div>
+      <p class="note" id="cut-note"></p>
+    </section>
+
+    <div class="exports">
+      <button id="export-png" class="btn primary block">Pobierz PNG</button>
+      <div class="exports-row">
+        <button id="print" class="btn">PDF</button>
+        <button id="export-glb" class="btn">GLB</button>
+      </div>
+    </div>
+  </aside>
+  <footer class="footer">
+    <span>© <span id="year">2026</span> FrytaSon. Wszelkie prawa zastrzeżone.</span>
+    <a class="gh-link" href="https://github.com/FrytaSon" target="_blank" rel="noopener noreferrer" aria-label="GitHub FrytaSon"><svg class="gh-mark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg><span>FrytaSon</span></a>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="confirm-dialog">
+  <h2>Nowy projekt?</h2>
+  <p>Obecny układ zostanie zastąpiony. Można go potem cofnąć.</p>
+  <div class="dialog-actions">
+    <button id="cancel-reset" class="btn">Anuluj</button>
+    <button id="confirm-reset" class="btn danger">Nowy projekt</button>
+  </div>
+</dialog>
+<div id="print-area" class="print-area"></div>
+<noscript>Włącz JavaScript, aby korzystać z konfiguratora.</noscript>
+</body>
+</html>
