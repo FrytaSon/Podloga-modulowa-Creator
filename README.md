@@ -65,7 +65,6 @@ podloga/
     ├── viewer-core.js     # budowa geometrii podłogi dla GLB
     ├── style.css
     ├── favicon.svg
-    ├── auto-gamma-logo.png
 ```
 
 ## Prawa autorskie i licencja
